@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta name="page-mat" content="Fisica"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <meta name="page-mat" content="Fisica">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="../../imagens/icon-materiacompleta.png" type="image/x-icon">
@@ -18,89 +21,65 @@
 
         <div class="container">
             <main>
-                <!--Fisica A-->
-                <input type="radio" name="materia" id="A">
-                <label for="A">Física A</label>
-
-                <div id="materia_A">
-                    <input type="radio" name="ano" id="an1A">
-                    <label for="an1A">1º Ano</label>
+                <button type="button"><img src="../../imagens/botao_volta.png" alt=""></button>
+                <section class="rolagem">
+                    <input type="radio" name="ano" id="an1">
+                    <label for="an1">1º Ano</label>
                     <!--1 Ano-->
-                    <div id="ano1A">
-                        <!--1 Trimestre-->
-                        <section>
-                            <input type="radio" name="conteudo" id="GF">
-                            <label for="GF">Grandezas Físicas</label>
-                            <input type="radio" name="conteudo" id="FC">
-                            <label for="FC">Fundamentos da Cinemática</label>
-                            <input type="radio" name="conteudo" id="MU">
-                            <label for="MU">Movimento Uniforme</label>
-                            <input type="radio" name="conteudo" id="MUV">
-                            <label for="MUV">Movimento Uniformemente Variado</label>
-                            <input type="radio" name="conteudo" id="CM">
-                            <label for="CM">Composição de Movimentos</label>
-                        </section>
-
-                        <!--2 Trimestre-->
-                        <section>
-                            <input type="radio" name="conteudo" id="LH">
-                            <label for="LH">Lançamento Horizontal</label>
-                            <input type="radio" name="conteudo" id="LO">
-                            <label for="LO">Lançamento Oblíquio</label>
-                            <input type="radio" name="conteudo" id="TE">
-                            <label for="TE">Trabalho e Energia</label>
-                            <input type="radio" name="conteudo" id="EC">
-                            <label for="EC">Energia Cinética</label>
-                            <input type="radio" name="conteudo" id="EP">
-                            <label for="EP">Energia Potencial</label>
-                            <input type="radio" name="conteudo" id="EM">
-                            <label for="EM">Energia Mecânica</label>
-                        </section>
-
-                        <!--3 Trimestre-->
-                        <section>
-                            <input type="radio" name="conteudo" id="EPM">
-                            <label for="EPM">Estática do Ponto Material</label>
-                            <input type="radio" name="conteudo" id="ECE">
-                            <label for="ECE">Estática do Corpo Extenso</label>
-                            <input type="radio" name="conteudo" id="EF">
-                            <label for="EF">Estática dos Fluídos</label>
-                        </section>
-                    </div>
-
-                    <input type="radio" name="ano" id="an2A">
-                    <label for="an2A">2º Ano</label>
-                    <!--2 Ano-->
-                    <div id="ano2A">
-
-                    </div>
-
-                    <input type="radio" name="ano" id="an3A">
-                    <label for="an3A">3º Ano</label>
-                    <!--3 Ano-->
-                    <div id="ano3A">
-
-                    </div>
-
-                </div>
-
-                <!--Fisica B-->
-                <input type="radio" name="materia" id="B">
-                <label for="B">Física B</label>
-                
-                    <div id="materia_B">
-                        <input type="radio" name="ano" id="an1B">
-                        <label for="an1B">1º Ano</label>
-                        <!--1 Ano-->
-                        <div id="ano1B">
+                    <div id="ano1">
+                        <!--1 Semestre-->
+                        <input type="radio" name="semestre" id="sem11">
+                        <label for="sem11">Física A</label>
+                        <div id="se11">
                             <!--1 Trimestre-->
-                            <section>                            
+                            <section>
+                                <input type="radio" name="conteudo" id="GF">
+                                <label for="GF">Grandezas Físicas</label>
+                                <input type="radio" name="conteudo" id="FC">
+                                <label for="FC">Fundamentos da Cinemática</label>
+                                <input type="radio" name="conteudo" id="MU">
+                                <label for="MU">Movimento Uniforme</label>
+                                <input type="radio" name="conteudo" id="MUV">
+                                <label for="MUV">Movimento Uniformemente Variado</label>
+                                <input type="radio" name="conteudo" id="CM">
+                                <label for="CM">Composição de Movimentos</label>
+                            </section>
+                            <!--2 Trimestre-->
+                            <section>
+                                <input type="radio" name="conteudo" id="LH">
+                                <label for="LH">Lançamento Horizontal</label>
+                                <input type="radio" name="conteudo" id="LO">
+                                <label for="LO">Lançamento Oblíquio</label>
+                                <input type="radio" name="conteudo" id="TE">
+                                <label for="TE">Trabalho e Energia</label>
+                                <input type="radio" name="conteudo" id="EC">
+                                <label for="EC">Energia Cinética</label>
+                                <input type="radio" name="conteudo" id="EP">
+                                <label for="EP">Energia Potencial</label>
+                                <input type="radio" name="conteudo" id="EM">
+                                <label for="EM">Energia Mecânica</label>
+                            </section>
+                            <!--3 Trimestre-->
+                            <section>
+                                <input type="radio" name="conteudo" id="EPM">
+                                <label for="EPM">Estática do Ponto Material</label>
+                                <input type="radio" name="conteudo" id="ECE">
+                                <label for="ECE">Estática do Corpo Extenso</label>
+                                <input type="radio" name="conteudo" id="EF">
+                                <label for="EF">Estática dos Fluídos</label>
+                            </section>
+                        </div>
+                        <!--2 Semestre-->
+                        <input type="radio" name="semestre" id="sem12">
+                        <label for="sem12">Física B</label>
+                        <div id="se12">
+                            <!--1 Trimestre-->
+                            <section>
                                 <input type="radio" name="conteudo" id="V">
-                                <label for="V">Vetores</label>    
+                                <label for="V">Vetores</label>
                                 <input type="radio" name="conteudo" id="LN">
                                 <label for="LN">Leis de Newton</label>
                             </section>
-
                             <!--2 Trimestre-->
                             <section>
                                 <input type="radio" name="conteudo" id="PI">
@@ -114,7 +93,6 @@
                                 <input type="radio" name="conteudo" id="GU">
                                 <label for="GU">Gravitação Universal</label>
                             </section>
-
                             <!--3 Trimestre-->
                             <section>
                                 <input type="radio" name="conteudo" id="DIC">
@@ -125,20 +103,34 @@
                                 <label for="C">Colisões</label>
                             </section>
                         </div>
-
-                        <input type="radio" name="ano" id="an2B">
-                        <label for="an2B">2º Ano</label>
-                        <!--2 Ano-->
-                        <div id="ano2B">
-
+                    </div>
+                    <input type="radio" name="ano" id="an2">
+                    <label for="an2">2º Ano</label>
+                    <!--2 Ano-->
+                    <div id="ano2">
+                        <input type="radio" name="semestre" id="sem21">
+                        <label for="sem21">1º Semestre</label>
+                        <div id="se21">
                         </div>
-
-                        <input type="radio" name="ano" id="an3B">
-                        <label for="an3B">3º Ano</label>
-                        <div id="ano3B">
-
+                        <input type="radio" name="semestre" id="sem22">
+                        <label for="sem22">2º Semestre</label>
+                        <div id="se22">
                         </div>
-                </div>
+                    </div>
+                    <input type="radio" name="ano" id="an3">
+                    <label for="an3">3º Ano</label>
+                    <!--3 Ano-->
+                    <div id="ano3">
+                        <input type="radio" name="semestre" id="sem31">
+                        <label for="sem31">1º Semestre</label>
+                        <div id="se31">
+                        </div>
+                        <input type="radio" name="semestre" id="sem32">
+                        <label for="sem32">2º Semestre</label>
+                        <div id="se32">
+                        </div>
+                    </div>
+                </section>
             </main>
 
         <div id="quadro"></div>
@@ -147,6 +139,6 @@
 
     <script>const catalogo = {};</script>
     <script src="dados-fisica.js"></script>
-    <script src="../logica_materiasAB.js"></script>
+    <script src="../logica_semestres.js"></script>
 </body>
 </html>

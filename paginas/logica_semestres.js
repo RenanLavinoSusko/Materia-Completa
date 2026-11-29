@@ -6,20 +6,30 @@ const se21 = document.getElementById('se21');
 const se22 = document.getElementById('se22');
 const se31 = document.getElementById('se31');
 const se32 = document.getElementById('se32');
+const se13 = document.getElementById('se13');        
+const se23 = document.getElementById('se23');    
+const se33 = document.getElementById('se33'); 
 
-const div_semestre = [
+let div_semestre = [
     se11, se12, 
     se21, se22,
     se31, se32
 ];
-const semestre_id = [
+let semestre_id = [
     'sem11', 'sem12',
-    'sem21', 'sem22', 
+    'sem21', 'sem22',
     'sem31', 'sem32'
 ];
 
     // Conteudo
 let conteudo_pg = document.querySelector('meta[name="page-mat"]')?.content;
+if (conteudo_pg === 'Matematica') {
+    const se13 = document.getElementById('se13');        
+    const se23 = document.getElementById('se23');    
+    const se33 = document.getElementById('se33');        
+    div_semestre.push(se31, se32, se33)
+    semestre_id.push('sem31', 'sem32', 'sem33')
+}
 const local = document.querySelector('#quadro');
 
     // anos 
@@ -37,6 +47,11 @@ const anos_id = [
 
     // Controle de Animações
 let execucaoescrita = 0;
+
+    // Controle do Main
+    let main_estado = 0
+    const main = document.querySelector('main');
+    const botao = document.getElementById('abre_fecha')
 
 // Funções
     // Das Matérias e Anos
@@ -122,11 +137,21 @@ function escrita(titulo, texto, tipo ='h3', image ='', execucao) {
                 p.textContent += texto[indicetexto];
                 indicetexto++;
             }
-            // Adiciona imagem
+            // Adiciona imagem e renderiza fórmulas
             else {
                 clearInterval(escrevendo);
-                if (Array.isArray(image) && image.length >= 5) {
 
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(p, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+
+                if (Array.isArray(image) && image.length >= 5) {
                     imagens(
                         image[0],
                         image[1],
@@ -134,7 +159,7 @@ function escrita(titulo, texto, tipo ='h3', image ='', execucao) {
                         image[3],
                         image[4]
                     );
-                };
+                }
 
                 resolve();
             };
@@ -207,6 +232,18 @@ async function conteudo(id) {
     
 }
 
+function diminuirmain() {
+    if (main_estado === 0) {
+        main.classList.toggle('fechado');
+        main_estado++;
+    }
+    else {
+        main.classList.remove('fechado');
+        main_estado--;
+    }
+
+}
+
 atualizarAno();
 
 // Eventos das matérias
@@ -228,3 +265,5 @@ document.getElementsByName('conteudo').forEach(input => {
         conteudo(input.id);
     });
 });   
+
+botao.addEventListener('click', diminuirmain);

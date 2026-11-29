@@ -1,0 +1,11 @@
+/*pega a estrutura base*/
+@import url('../materia_base.css');
+
+:root {
+    /*cores*/
+    --cor1: #338AFF;
+    --cor2: #2C78DB;
+    --cor3: #2462B3;
+    --cor4: #1C4B8A;
+    --cor5: #333333;
+}
