@@ -15,156 +15,66 @@ const design = [
 ];
 
 //Elementos HTML
+    //Itens que vao girar
+const roda = document.getElementById('roda');
 let elementosgirando = document.querySelectorAll('#itens_que_rodam li');
-let header = document.getElementsByTagName('header')[0];
-let fundo = document.getElementsByTagName('body')[0];
-let roda = document.getElementById('roda');
-let materia = document.getElementsByTagName('h2')[0];
-let descricao = document.querySelector('#conteudo p');
-let bordas = document.querySelectorAll('.bordado');
-let main = document.getElementsByTagName('main')[0];
 
-//Elementos do giro
-const vel = 0.02; 
+    //Elementos de desing usados na função atualizar desing
+const root= document.documentElement;
+let materia = document.querySelector('#conteudo h2'); //titulo da materia que fica em destaque
+let descricao = document.querySelector('#conteudo p'); //texto da materia em destaque
+
+//Controle do giro
+const vel = 0.02;
 let angulodogiro = 0;
-let animacao;
-let itemAtivo = -1;
+let itemdesing = -1; //Só permite a mudança no estilo da pagina quando aparce um elemento com valor numérico diferente
+let animacao; //Controla o giro
 
-//Variavel do geral
-let loopId = null;
-let trocador = 0;
-
- //Fuções do circulo
-function atualizarPosicoes() {
-  main.style.backgroundColor = '#33333300';
-  elementosgirando.forEach((elemento, posicao) => { 
-    let anguloItem = (angulodogiro + posicao * 30) % 360;
-
-    if (anguloItem < 0) anguloItem += 360; 
-
-    elemento.style.transform = `rotate(${anguloItem}deg) translate(14em) rotate(${-anguloItem}deg) translate(-50%, -50%)`;
-    
-    if (anguloItem >= 345 || anguloItem <= 15) { 
-      if (itemAtivo !== posicao && design[posicao].cor1 !== '') {
-        itemAtivo = posicao;
-
-        fundo.style.backgroundImage = `url(${design[posicao].imagem})`;
-        header.style.backgroundColor = design[posicao].cor1;
-        roda.style.backgroundColor = design[posicao].cor3;
-        materia.textContent = design[posicao].nome;
-        descricao.textContent = design[posicao].descricao;
-        
-        bordas.forEach(borda => {
-          borda.style.backgroundImage = `linear-gradient(180deg, ${design[posicao].cor1}, ${design[posicao].cor2}, ${design[posicao].cor3}, ${design[posicao].cor4})`;
-        });
-      }
-    } 
-  });
-}
-function loopGiroAutomatico() { 
-  if (!modoManual) {
+/* ------------------
+        FUNÇÕES
+   ------------------ */
+function giroautomatico() {
     angulodogiro = (angulodogiro + vel) % 360;
-    atualizarPosicoes();
-    animacao = requestAnimationFrame(loopGiroAutomatico); 
-  }
-}
-function controlarGiro() {
-  if (Tela.matches) {
-    if (!animacao && !modoManual) {
-      loopGiroAutomatico();
-    };
-  } else {
-    pararAnimacaoCompleta();
-    resetarEstilos();
-  }
-}
-function pararAnimacaoCompleta() {
-  cancelAnimationFrame(animacao);
-  animacao = null;
-}
-function resetarEstilos() {
-  elementosgirando.forEach(el => {
-    el.style.transform = 'none';
-    el.style.backgroundColor = 'white';   // <-- essa linha nova
-  });
-  fundo.style.backgroundImage = 'none';
-  header.style.backgroundColor = '';
-  roda.style.backgroundColor = '';
-  main.style.backgroundColor = '';
-  itemAtivo = -1;
-  modoManual = false;
-}
-function tratarScrollRoda(evento) { 
-  
-  if (!modoManual) {
-    evento.preventDefault();
-    pararAnimacaoCompleta();
-    modoManual = true; 
-  }
-  
-  const direcao = evento.deltaY > 0 ? 4 : -4; 
-  angulodogiro = (angulodogiro + direcao) % 360;
-  
-  atualizarPosicoes();
-}
+    atualizargiro(angulodogiro)
+    animacao = requestAnimationFrame(giroautomatico);
+};
 
-//Função para telas menores
-function trocar() {
-    if (trocador >= design.length) {
-        trocador = 0;
-    }
-
-    // Limpa os itens da lista
-    for (var i = 0; i < elementosgirando.length; i++) {
-        elementosgirando[i].style.backgroundColor = 'white';
-    }
-
-    // Aplica os gradientes
-    bordas.forEach(borda => {
-        borda.style.backgroundImage = `linear-gradient(180deg, ${design[trocador].cor1}, ${design[trocador].cor2}, ${design[trocador].cor3}, ${design[trocador].cor4})`;
+function atualizargiro(angulo) {
+    elementosgirando.forEach((elemento, indice) => {
+        let giro = (angulo + indice * 30) % 360;
+        elemento.style.transform = `rotate(${giro}deg) translate(var(--raio)) rotate(${-giro}deg) translate(-50%, -50%)`;
+        if (giro >= 345 || giro <= 15) {
+            if (itemdesing !== indice) {
+                itemdesing = indice //iguala o Itemdesing ao Indice para nao mudar o estilo toda vez
+            
+            atualizardesing(indice)
+            };
+        }; 
     });
-
-    header.style.backgroundColor = design[trocador].cor1;
-    main.style.backgroundColor = design[trocador].cor3; 
-        
-    if (elementosgirando[trocador]) {
-        elementosgirando[trocador].style.backgroundColor = design[trocador].cor4;
-    }
-        
-    materia.textContent = `${design[trocador].nome}`;
-    descricao.textContent = `${design[trocador].descricao}`;
-
-    trocador++;
 }
 
-//Controlador
-const Tela = window.matchMedia('(min-width: 1366px)');
-function iniciarCarrosselMobile() {
-    if (loopId) return;        // já tá rodando, não duplica
-    trocar();                  // mostra a primeira matéria na hora
-    loopId = setInterval(trocar, 10000);
-}
-function pararCarrosselMobile() {
-    if (loopId) {
-      clearInterval(loopId);
-      loopId = null;
-    }
-}
-function aplicarModo() {
-    if (Tela.matches) {
-        // TELA GRANDE: carrossel mobile desligado, anel ligado
-        resetarEstilos();
-        pararCarrosselMobile();
-        loopGiroAutomatico();
-        roda.addEventListener('wheel', tratarScrollRoda, { passive: false });
-    } else {
-        // TELA PEQUENA: anel desligado, carrossel mobile ligado
-        roda.removeEventListener('wheel', tratarScrollRoda);
-        pararAnimacaoCompleta();
-        resetarEstilos();
-        iniciarCarrosselMobile();
-    }
-}
+function atualizardesing(posicao) {
+    //Porte css
+    root.style.setProperty('--cor1', design[posicao].cor1);
+    root.style.setProperty('--cor2', design[posicao].cor2);
+    root.style.setProperty('--cor3', design[posicao].cor3);
+    root.style.setProperty('--cor4', design[posicao].cor4);
+    root.style.setProperty('--imagem-fundo', `url(${design[posicao].imagem})`);
 
-Tela.addEventListener('change', aplicarModo);
-aplicarModo();
+    //Parte HTML
+    materia.textContent = design[posicao].nome;
+    descricao.textContent = design[posicao].descricao;
+};
+
+giroautomatico();
+
+roda.addEventListener('wheel', (event) => {
+    cancelAnimationFrame(animacao);
+    event.preventDefault();
+    console.log('Rodinha detectada:', event.deltaY);
+
+    angulodogiro += event.deltaY * 0.02;
+    angulodogiro = (angulodogiro % 360 + 360) % 360;
+
+    atualizargiro(angulodogiro);
+}, { passive: false });
