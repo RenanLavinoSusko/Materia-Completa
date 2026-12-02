@@ -85,7 +85,7 @@ main.fechado > button {
     transform: translateX(2px) rotate(180deg);
 }
 
-h2 {
+#quadro > h2 {
     background-image: linear-gradient(135deg, var(--cor1), var(--cor2), var(--cor3), var(--cor4));
     font-family: var(--letrat);
 }
@@ -120,6 +120,108 @@ main > button {
     padding: 16px;
     direction: rtl; /* joga a barra de rolagem para a esquerda */
     scrollbar-color: var(--cor3) #0000;
+}
+
+/* Modal de doação */
+#donate {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(340px, calc(100vw - 2em));
+    max-height: calc(100vh - 2em);
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 1.5em;
+    background-color: #333333;
+    color: white;
+
+    box-shadow: 0 0 0 100vmax #0009;
+    z-index: 999;
+}
+
+/* Título */
+#donate h2 {
+    width: 100%;
+    padding: 1em 0;
+    text-align: center;
+    font-size: 1.3em;
+    background-image: none;
+}
+
+/* QR Code */
+#donate > img {
+    display: block;
+    width: 180px;
+    max-width: 80%;
+    height: auto;
+    margin: 1em auto;
+}
+
+/* Código Pix */
+#donate > p {
+    width: 250px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    margin: 1em 0;
+}
+
+/* Botão fechar */
+#fecha_doacao {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background-color: #333333;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+#fecha_doacao:hover {
+    background-color: #ff00007c;
+}
+
+/* Botão copiar */
+#copiar {
+    position: absolute;
+    top: 85%;
+    right: 0;
+
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor5);
+    border: none;
+}
+
+#copiar:hover {
+    background-color: #999999a1;
+}
+
+#copiar img {
+    display: block;
+    max-width: 100%;
 }
 
 @media (max-width: 767px) {
