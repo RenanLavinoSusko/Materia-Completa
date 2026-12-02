@@ -30,7 +30,7 @@ O projeto está organizado em páginas e diretórios separados para imagens, est
 
 🌐 Acesse o projeto
 
-Matéria Completa
+[Matéria Completa](https://materia-completa.pages.dev/?utm_source=chatgpt.com)
 
 Atualmente hospedado no Cloudflare Pages. Um domínio próprio está entre os planos futuros.
 
